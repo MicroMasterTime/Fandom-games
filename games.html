@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все игры — Fandom Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Fandom Games</div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
+    </header>
+    <main>
+
+                <section class="game-block">
+            <div class="cat-layout">
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">Ваш рекорд</span>
+                        <b id="bestScore">0</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Рекорд дня</span>
+                        <b id="dayBest">—</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Мировой рекорд</span>
+                        <b id="allBest">—</b>
+                    </div>
+                </div>
+                <div class="cat-main">
+                    <canvas id="catGame" width="480" height="180"></canvas>
+                    <div class="game-hint">Стрелки или A/D — идти, пробел — прыгать. Собирай золотые звёзды!</div>
+                    <div class="touch-controls">
+                        <button id="btn-left">◀</button>
+                        <button id="btn-jump">▲</button>
+                        <button id="btn-right">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="float-bg" aria-hidden="true">
+            <img src="gallifreyan(1).png" alt="" style="left:6%;  top:10%;  width:110px; animation-delay:-2s">
+            <img src="gallifreyan(2).png" alt="" style="left:80%; top:7%;   width:150px; animation-delay:-5s">
+            <img src="gallifreyan.png" alt="" style="left:14%; top:55%;  width:180px; animation-delay:-9s">
+            <img src="gallifreyan(3).png" alt="" style="left:70%; top:48%;  width:120px; animation-delay:-3s">
+        </div>
+        <div class="floating-gold" style="top:10%; left:5%;">★</div>
+        <div class="floating-gold" style="top:40%; left:80%;">✦</div>
+        <div class="floating-gold" style="top:70%; left:15%;">✨</div>
+        <div class="floating-gold" style="top:20%; left:60%;">✧</div>
+
+        <nav class="site-nav">
+            <a href="index.html">Главная</a>
+            <a href="games.html">Игры</a>
+            <a href="#">Статьи</a>
+            <a href="#">Полезные ссылки</a>
+            <a href="index.html#about">О проекте</a>
+        </nav>
+
+        <section>
+            <h2 style="margin-bottom: 1rem; letter-spacing: 2px;">Все игры</h2>
+            <div id="sort-row" class="sort-row">
+                <button data-sort="pop" class="picked">По популярности</button>
+                <button data-sort="new">По новизне</button>
+                <button data-sort="abc">По алфавиту</button>
+            </div>
+            <div id="games-list" class="games-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        Фанатский сайт. Не связан с правообладателями вселенной.
+    </footer>
+
+    <script>
+// @ts-nocheck
+        // === Сезон для котика (копия логики с главной) ===
+        const _m = new Date().getMonth() + 1;
+        const SEASON = {
+            snow: _m === 12 || _m === 1 || _m === 2,
+            halloween: _m === 10,
+            valentine: _m === 2
+        };
+    </script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="records.js"></script>
+    <script src="cat-game.js"></script>
+    <script>
+// @ts-nocheck
+        // === Тема ===
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeBtn = document.getElementById('themeToggle');
+            if (!themeBtn) return;
+            function updateThemeIcon() {
+                const dark = document.body.getAttribute('data-theme') !== 'light';
+                themeBtn.textContent = dark ? '☀️' : '🌙';
+            }
+            themeBtn.addEventListener('click', function () {
+                const light = document.body.getAttribute('data-theme') === 'light';
+                document.body.setAttribute('data-theme', light ? 'dark' : 'light');
+                localStorage.setItem('theme', light ? 'dark' : 'light');
+                updateThemeIcon();
+            });
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+            }
+            updateThemeIcon();
+        });
+
+        // === Каталог игр ===
+        const GAMES = [
+            { id: 'quiz',   title: 'Квиз: насколько ты знаешь Doctor Who', desc: 'Вопросы о сериале: олдскул, ньюскул. 100 вопросов.', href: '/game.html', added: '2026-12-15', live: true },
+            { id: 'catrunner',  title: 'Cat Runer',       desc: 'Соревнуйся с друзьями за звание самого быстрого кота.', href: null, added: '2026-12-12', live: false },
+            { id: 'carting',  title: 'Doctors Cartind',       desc: 'Выбери своего героя и приведи его к финишу первым.', href: null, added: '2026-12-12', live: false },
+            { id: 'narutorunner',  title: 'Runner',       desc: 'Будь самым быстрым ниндзя Конохи.', href: null, added: '2026-12-12', live: false },
+            { id: 'pinball',  title: 'Master Pinball',       desc: 'Гонять шары онлайн и без регистрации.', href: null, added: '2026-12-12', live: false },
+            { id: 'savedonna',  title: 'Save Donna',       desc: 'О, нет, Донну хотят похитить чудики в костюмах Санты! Спаси Донну!', href: null, added: '2026-12-12', live: false },
+            { id: 'whosanta',  title: 'Кто Же Санта?',       desc: 'Кто же скрывается за маской Санты?', href: null, added: '2026-12-12', live: false },
+            { id: 'runner', title: 'Save Princess',         desc: 'Помоги Мастеру спасти свою принцессу.', href: null, added: '2026-12-10', live: false },
+            { id: 'translater',  title: 'Gallifreyan Translater',       desc: 'Насколько хорошо ты знаешь галлифрейский язык.', href: null, added: '2026-12-12', live: false },
+            { id: 'puzzle', title: 'Пазлы',    desc: 'Собири свою картинку.', href: null, added: '2026-12-13', live: false }
+        ];
+        const PLAYS_KEY = 'gamePlays_v1';
+        const listEl = document.getElementById('games-list');
+        const sortEl = document.getElementById('sort-row');
+        let sortMode = 'pop';
+
+        function loadPlays() {
+            try { return JSON.parse(localStorage.getItem(PLAYS_KEY)) || {}; }
+            catch (e) { return {}; }
+        }
+        function addPlay(id) {
+            const p = loadPlays();
+            p[id] = (p[id] || 0) + 1;
+            try { localStorage.setItem(PLAYS_KEY, JSON.stringify(p)); } catch (e) { }
+        }
+        function renderGames() {
+            const plays = loadPlays();
+            const arr = GAMES.slice();
+            if (sortMode === 'pop') arr.sort(function (a, b) { return (plays[b.id] || 0) - (plays[a.id] || 0); });
+            else if (sortMode === 'new') arr.sort(function (a, b) { return b.added.localeCompare(a.added); });
+            else arr.sort(function (a, b) { return a.title.localeCompare(b.title, 'ru'); });
+            listEl.innerHTML = '';
+            arr.forEach(function (g) {
+                const card = document.createElement('article');
+                card.className = 'game-card';
+                const h = document.createElement('h3');
+                h.textContent = g.title;
+                const p = document.createElement('p');
+                p.textContent = g.desc;
+                const meta = document.createElement('div');
+                meta.className = 'game-meta';
+                meta.innerHTML = '👁 <b>' + (plays[g.id] || 0) + '</b>';
+                card.appendChild(h);
+                card.appendChild(p);
+                if (g.live) {
+                    const a = document.createElement('a');
+                    a.href = g.href;
+                    a.className = 'btn';
+                    a.textContent = 'Играть';
+                    a.addEventListener('click', function () { addPlay(g.id); });
+                    card.appendChild(a);
+                } else {
+                    const s = document.createElement('span');
+                    s.className = 'btn';
+                    s.textContent = 'Скоро…';
+                    card.appendChild(s);
+                }
+                card.appendChild(meta);
+                listEl.appendChild(card);
+            });
+        }
+        if (sortEl) {
+            sortEl.querySelectorAll('button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    sortMode = b.getAttribute('data-sort');
+                    sortEl.querySelectorAll('button').forEach(function (x) {
+                        x.classList.toggle('picked', x === b);
+                    });
+                    renderGames();
+                });
+            });
+        }
+        renderGames();
+    </script>
+</body>
+</html>

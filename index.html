@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фандом-хаб: браузерные игры по «Доктору Кто»</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Fandom Games</div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </header>
+    <main>
+
+        <!-- === КОТИК-ИГРА (наверху, перед фактами) === -->
+                <section class="game-block">
+            <div class="cat-layout">
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">Ваш рекорд</span>
+                        <b id="bestScore">0</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Рекорд дня</span>
+                        <b id="dayBest">—</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Мировой рекорд</span>
+                        <b id="allBest">—</b>
+                    </div>
+                </div>
+                <div class="cat-main">
+                    <canvas id="catGame" width="480" height="180"></canvas>
+                    <div class="game-hint">Стрелки или A/D — идти, пробел — прыгать. Собирай золотые звёзды!</div>
+                    <div class="touch-controls">
+                        <button id="btn-left">◀</button>
+                        <button id="btn-jump">▲</button>
+                        <button id="btn-right">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="float-bg" aria-hidden="true">
+            <img src="gallifreyan(1).png" alt="" style="left:6%;  top:10%;  width:110px; animation-delay:-2s">
+            <img src="gallifreyan(2).png" alt="" style="left:80%; top:7%;   width:150px; animation-delay:-5s">
+            <img src="gallifreyan.png" alt="" style="left:14%; top:55%;  width:180px; animation-delay:-9s">
+            <img src="gallifreyan(3).png" alt="" style="left:70%; top:48%;  width:120px; animation-delay:-3s">
+
+        </div>
+        <div class="floating-gold" style="top:10%; left:5%;">★</div>
+        <div class="floating-gold" style="top:40%; left:80%;">✦</div>
+        <div class="floating-gold" style="top:70%; left:15%;">✨</div>
+        <div class="floating-gold" style="top:20%; left:60%;">✧</div>
+        <nav class="site-nav">
+            <a href="index.html">Главная</a>
+            <a href="games.html" >Игры</a>
+            <a href="#">Статьи</a>
+            <a href="#">Полезные ссылки</a>
+            <a href="#about">О проекте</a>
+        </nav>
+
+        <!-- === ФАКТЫ + ВЕРТИКАЛЬНЫЕ ССЫЛКИ === -->
+         <div class="facts-row">
+    <div class="left-col">
+        <section class="facts-block">
+            <div class="fact-line">
+                    <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
+                    <div class="fact-mid">
+                        <p id="fact-text">Загружаем факт…</p>
+                        <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+                    </div>
+                    <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
+                </div>
+            </section>
+            <section class="about-block" id="about">
+                <h2>О проекте</h2>
+                <p>
+                    Fandom Games — фанатский сайт с маленькими браузерными играми по «Доктору Кто».
+                    Здесь можно погулять котиком по буквам DOCTOR WHO, убегать от Дейлков
+                    и разгадывать галлифрейские тайны.
+                </p>
+                <p>
+                    Проект сделан с любовью к сериалу и питон-кодом в свободное время.
+                    Все игры запускаются прямо в браузере — ничего скачивать не нужно.
+                </p>
+                <div class="about-badges">
+                    <span>🧡 Фанатский проект</span>
+                    <span>🎮 Игры в браузере</span>
+                    <span>🌌 Вселенная Доктора</span>
+                </div>
+            </section>
+            </div>
+        <aside class="side-games">
+        <h3>Другие игры</h3>
+    <a href="game.html">Квиз</a>
+    <a href="#">------</a>
+    <a href="#">------</a>
+    <a href="#">------</a>
+    <a href="#">------</a>
+    <a href="games.html">Все игры →</a>
+        </aside>
+            
+        </div>
+        
+
+        <!-- === КАТАЛОГ === -->
+        <section>
+            <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наши игры</h2>
+            <div class="games-grid">
+                <article class="game-card">
+                    <h3>Retro Cat</h3>
+                    <p>Пиксельная игра, где ты управляешь котиком: гуляй, прыгай по буквам, камням и деревьям.</p>
+                    <a href="#" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>TARDIS Runner</h3>
+                    <p>Беги сквозь время, уворачивайся от парадоксов и собирай артефакты лордов Времени.</p>
+                    <a href="#" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Далек-догонялки</h3>
+                    <p>Убегай от Дейлков по коридорам базы. Спойлер: лестница больше не спасёт.</p>
+                    <a href="#" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Галлифрейский пазл</h3>
+                    <p>Собирай круглые галлифрейские символы и раскрывай тайны лордов Времени.</p>
+                    <a href="#" class="btn">Играть</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Фанатский сайт. Не связан с правообладателями вселенной.
+    </footer>
+
+    <!-- ВАЖНО: facts.js подключается ДО основного скрипта -->
+    <script src="facts.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+        <script src="records.js"></script>
+
+    <script>
+     //   ===== ТЕМА =====
+        // @ts-nocheck
+                document.addEventListener('DOMContentLoaded', () => {
+                    const themeBtn = document.getElementById('themeToggle');
+                    if (!themeBtn) return;
+
+                    function updateThemeIcon() {
+                        const dark = document.body.getAttribute('data-theme') !== 'light';
+                        themeBtn.textContent = dark ? '☀️' : '🌙';
+                        themeBtn.setAttribute('aria-label', dark ? 'Светлая тема' : 'Тёмная тема');
+                    }
+
+                    themeBtn.addEventListener('click', () => {
+                        const light = document.body.getAttribute('data-theme') === 'light';
+                        document.body.setAttribute('data-theme', light ? 'dark' : 'light');
+                        localStorage.setItem('theme', light ? 'dark' : 'light');
+                        updateThemeIcon();
+                    });
+
+                    // восстановить сохранённую тему
+                    if (localStorage.getItem('theme') === 'light') {
+                        document.body.setAttribute('data-theme', 'light');
+                    }
+                    updateThemeIcon();
+                });
+// ===== СЕЗОНЫ =====
+const FORCE_SEASON = ''; // для проверки: 'snow' | 'garlands' | 'halloween' | 'valentine'
+function computeSeason() {
+    const t = new Date(), m = t.getMonth() + 1, d = t.getDate();
+    return {
+        snow: m >= 11 || m <= 1 || (m === 2 && d <= 1),        // 1 ноя — 1 фев
+        garlands: (m === 12 && d >= 20) || (m === 1 && d <= 10),   // 20 дек — 10 янв
+        halloween: (m === 9 && d >= 25) || (m === 10 && d <= 5),    // 25 сент — 5 окт
+        valentine: (m === 2 && d >= 10 && d <= 15)                  // 10–15 фев
+    };
+}
+const SEASON = FORCE_SEASON
+    ? {
+        snow: FORCE_SEASON === 'snow', garlands: FORCE_SEASON === 'garlands',
+        halloween: FORCE_SEASON === 'halloween', valentine: FORCE_SEASON === 'valentine'
+    }
+    : computeSeason();
+// ===== ГИРЛЯНДА (20 дек — 10 янв) =====
+if (SEASON.garlands) {
+    const g = document.createElement('div');
+    g.className = 'garland';
+    const COLORS = ['#ff4d4d', '#ffd700', '#53ff7f', '#4da6ff', '#d24dff'];
+    for (let i = 0; i < 42; i++) {
+        const b = document.createElement('i');
+        const c = COLORS[i % COLORS.length];
+        b.style.background = c;
+        b.style.boxShadow = '0 0 8px ' + c;
+        b.style.animationDelay = (i * 0.13).toFixed(2) + 's';
+        g.appendChild(b);
+    }
+    document.body.appendChild(g);
+}
+
+// ===== ФАКТЫ =====
+const factText = document.getElementById('fact-text');
+const factSrc = document.getElementById('fact-src');
+let factIdx = Math.floor(Math.random() * FACTS.length);
+function showFact(i) {
+                    factIdx = (i + FACTS.length) % FACTS.length;
+                    factText.textContent = FACTS[factIdx];
+                    const key = FACT_SRC[factIdx] || 'who';
+                    factSrc.href = 'https://tardis.fandom.com/wiki/' + (SRC[key] || SRC.who);
+                    factSrc.textContent = '— источник: TARDIS Wiki';
+}
+showFact(factIdx);
+
+    document.getElementById('fact-prev').addEventListener('click', () => showFact(factIdx - 1));
+    document.getElementById('fact-next-btn').addEventListener('click', () => showFact(factIdx + 1));
+     </script>
+    <script src="cat-game.js"></script>
+</body>
+</html>
