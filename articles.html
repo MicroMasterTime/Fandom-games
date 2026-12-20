@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статьи — Fandom Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Fandom Games</div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
+    </header>
+    <main>
+        <section class="game-block">
+            <div class="cat-layout">
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">Ваш рекорд</span>
+                        <b id="bestScore">0</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Рекорд дня</span>
+                        <b id="dayBest">—</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Мировой рекорд</span>
+                        <b id="allBest">—</b>
+                    </div>
+                </div>
+                <div class="cat-main">
+                    <canvas id="catGame" width="480" height="180"></canvas>
+                    <div class="game-hint">Стрелки или A/D — идти, пробел — прыгать. Собирай золотые звёзды!</div>
+                    <div class="touch-controls">
+                        <button id="btn-left">◀</button>
+                        <button id="btn-jump">▲</button>
+                        <button id="btn-right">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="hero">
+            <h1>Статьи</h1>
+            <p>Тайны вселенной, разборы серий и истории о лордах Времени.</p>
+        </section>
+
+        <div class="float-bg" aria-hidden="true">
+            <img src="gallifreyan(1).png" alt="" style="left:6%;  top:10%;  width:110px; animation-delay:-2s">
+            <img src="gallifreyan(2).png" alt="" style="left:80%; top:7%;   width:150px; animation-delay:-5s">
+            <img src="gallifreyan.png" alt="" style="left:14%; top:55%;  width:180px; animation-delay:-9s">
+        </div>
+
+        <nav class="site-nav">
+            <a href="index.html">Главная</a>
+            <a href="games.html">Игры</a>
+            <a href="articles.html">Статьи</a>
+            <a href="#">Полезные ссылки</a>
+            <a href="index.html#about">О проекте</a>
+        </nav>
+
+        <section class="articles-list">
+
+            <div class="article-card article-soon">
+                <h3>Скоро</h3>
+                <p>Пока в работе — возвращайся позже!</p>
+                <span class="article-meta">Скоро…</span>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        Создано MocroMasterTime
+    </footer>
+
+    <script>
+// @ts-nocheck
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeBtn = document.getElementById('themeToggle');
+            if (!themeBtn) return;
+            function updateThemeIcon() {
+                const dark = document.body.getAttribute('data-theme') !== 'light';
+                themeBtn.textContent = dark ? '☀️' : '🌙';
+            }
+            themeBtn.addEventListener('click', function () {
+                const light = document.body.getAttribute('data-theme') === 'light';
+                document.body.setAttribute('data-theme', light ? 'dark' : 'light');
+                localStorage.setItem('theme', light ? 'dark' : 'light');
+                updateThemeIcon();
+            });
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+            }
+            updateThemeIcon();
+        });
+    </script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="records.js"></script>
+    <script src="cat-game.js"></script>
+</body>
+</html>

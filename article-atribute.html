@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Атрибутика — Fandom Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Fandom Games</div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
+    </header>
+    <main>
+
+        <nav class="site-nav">
+            <a href="articles.html">← Все статьи</a>
+        </nav>
+
+        <article class="article-full">
+            <h1>Галлифрейские кружочки</h1>
+            <span class="article-meta">12 мин чтения</span>
+
+            <p>Здесь начинается текст статьи. Абзацы разделяй тегом <code>&lt;p&gt;</code>, заголовки внутри статьи — тегом <code>&lt;h3&gt;</code>, а картинки вставляй так: <code>&lt;img src="kartinka.jpg" alt="описание"&gt;</code>.</p>
+
+            <h3>Подзаголовок раздела</h3>
+            <p>Продолжение текста. Стиль оформления статья возьмёт из общего style.css сама.</p>
+        </article>
+    </main>
+
+    <footer>
+        Создано MocroMasterTime
+    </footer>
+
+    <script>
+// @ts-nocheck
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeBtn = document.getElementById('themeToggle');
+            if (!themeBtn) return;
+            function updateThemeIcon() {
+                const dark = document.body.getAttribute('data-theme') !== 'light';
+                themeBtn.textContent = dark ? '☀️' : '🌙';
+            }
+            themeBtn.addEventListener('click', function () {
+                const light = document.body.getAttribute('data-theme') === 'light';
+                document.body.setAttribute('data-theme', light ? 'dark' : 'light');
+                localStorage.setItem('theme', light ? 'dark' : 'light');
+                updateThemeIcon();
+            });
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+            }
+            updateThemeIcon();
+        });
+    </script>
+</body>
+</html>

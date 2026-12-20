@@ -1,4 +1,13 @@
 // @ts-nocheck
+// Сезонность: если страница не определила её сама — определяем здесь
+if (typeof SEASON === 'undefined') {
+    const _m = new Date().getMonth() + 1;
+    window.SEASON = {
+        snow: _m === 12 || _m === 1 || _m === 2,
+        halloween: _m === 10,
+        valentine: _m === 2
+    };
+}
 (function () {
                     const canvas = document.getElementById('catGame');
                     if (!canvas) return;

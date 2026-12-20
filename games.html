@@ -54,7 +54,7 @@
         <nav class="site-nav">
             <a href="index.html">Главная</a>
             <a href="games.html">Игры</a>
-            <a href="#">Статьи</a>
+            <a href="articles.html">Статьи</a>
             <a href="#">Полезные ссылки</a>
             <a href="index.html#about">О проекте</a>
         </nav>
@@ -71,7 +71,7 @@
     </main>
 
     <footer>
-        Фанатский сайт. Не связан с правообладателями вселенной.
+        Создано MocroMasterTime
     </footer>
 
     <script>
@@ -113,16 +113,9 @@
 
         // === Каталог игр ===
         const GAMES = [
-            { id: 'quiz',   title: 'Квиз: насколько ты знаешь Doctor Who', desc: 'Вопросы о сериале: олдскул, ньюскул. 100 вопросов.', href: '/game.html', added: '2026-12-15', live: true },
-            { id: 'catrunner',  title: 'Cat Runer',       desc: 'Соревнуйся с друзьями за звание самого быстрого кота.', href: null, added: '2026-12-12', live: false },
-            { id: 'carting',  title: 'Doctors Cartind',       desc: 'Выбери своего героя и приведи его к финишу первым.', href: null, added: '2026-12-12', live: false },
-            { id: 'narutorunner',  title: 'Runner',       desc: 'Будь самым быстрым ниндзя Конохи.', href: null, added: '2026-12-12', live: false },
-            { id: 'pinball',  title: 'Master Pinball',       desc: 'Гонять шары онлайн и без регистрации.', href: null, added: '2026-12-12', live: false },
-            { id: 'savedonna',  title: 'Save Donna',       desc: 'О, нет, Донну хотят похитить чудики в костюмах Санты! Спаси Донну!', href: null, added: '2026-12-12', live: false },
-            { id: 'whosanta',  title: 'Кто Же Санта?',       desc: 'Кто же скрывается за маской Санты?', href: null, added: '2026-12-12', live: false },
-            { id: 'runner', title: 'Save Princess',         desc: 'Помоги Мастеру спасти свою принцессу.', href: null, added: '2026-12-10', live: false },
-            { id: 'translater',  title: 'Gallifreyan Translater',       desc: 'Насколько хорошо ты знаешь галлифрейский язык.', href: null, added: '2026-12-12', live: false },
-            { id: 'puzzle', title: 'Пазлы',    desc: 'Собири свою картинку.', href: null, added: '2026-12-13', live: false }
+            { id: 'quiz',   title: 'Квиз: насколько ты знаешь Doctor Who', desc: 'Вопросы о сериале: олдскул, ньюскул. 100 вопросов.', href: 'game.html', added: '2026-12-15', live: true },
+            { id: 'carting',  title: 'Скоро',       desc: 'Скоро...', href: null, added: '2026-12-12', live: false },
+            ///игры
         ];
         const PLAYS_KEY = 'gamePlays_v1';
         const listEl = document.getElementById('games-list');

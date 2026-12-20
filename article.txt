@@ -1,0 +1,17 @@
+<a class="article-card" href="article-gallifreyanlanguage.html">
+                <h3>Галлифрейские кружочки</h3>
+                <p>Не готово.</p>
+                <span class="article-meta">12 мин чтения</span>
+            </a>
+
+            <a class="article-card" href="article-game.html">
+                <h3>Какие игры по Доктору Кто доступны на 2026</h3>
+                <p>Не готово.</p>
+                <span class="article-meta">10 мин чтения</span>
+            </a>
+
+            <a class="article-card" href="article-atribute.html">
+                <h3>Не готово</h3>
+                <p>Не готово.</p>
+                <span class="article-meta">7 мин чтения</span>
+            </a>
