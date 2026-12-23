@@ -86,7 +86,7 @@
         <aside class="side-games">
         <h3>Другие игры</h3>
     <a href="game.html">Квиз</a>
-    <a href="#">------</a>
+    <a href="puzzle.html">Пазлы</a>
     <a href="#">------</a>
     <a href="#">------</a>
     <a href="#">------</a>
@@ -96,34 +96,28 @@
         </div>
         
 
-        <!-- === КАТАЛОГ === -->
+        <!-- === НАШИ ИГРЫ === -->
         <section>
             <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наши игры</h2>
             <div class="games-grid">
                 <article class="game-card">
-                    <h3>Retro Cat</h3>
-                    <p>Пиксельная игра, где ты управляешь котиком: гуляй, прыгай по буквам, камням и деревьям.</p>
-                    <a href="#" class="btn">Играть</a>
+                    <h3>Квиз</h3>
+                    <p>сто вопросов по "Доктору Кто".</p>
+                    <a href="game.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
-                    <h3>TARDIS Runner</h3>
-                    <p>Беги сквозь время, уворачивайся от парадоксов и собирай артефакты лордов Времени.</p>
-                    <a href="#" class="btn">Играть</a>
+                    <h3>Пазлы</h3>
+                    <p>Собери свою картинку</p>
+                    <a href="pazzle.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
-                    <h3>Далек-догонялки</h3>
-                    <p>Убегай от Дейлков по коридорам базы. Спойлер: лестница больше не спасёт.</p>
-                    <a href="#" class="btn">Играть</a>
-                </article>
-                <article class="game-card">
-                    <h3>Галлифрейский пазл</h3>
-                    <p>Собирай круглые галлифрейские символы и раскрывай тайны лордов Времени.</p>
-                    <a href="#" class="btn">Играть</a>
+                    <h3>Скоро</h3>
+                    <p>Скоро...</p>
+                    <span class="btn" style="opacity:.5; cursor:default;">Скоро…</span>
                 </article>
             </div>
         </section>
     </main>
-
     <footer>
         Создано MocroMasterTime
     </footer>
@@ -177,21 +171,6 @@ const SEASON = FORCE_SEASON
         halloween: FORCE_SEASON === 'halloween', valentine: FORCE_SEASON === 'valentine'
     }
     : computeSeason();
-// ===== ГИРЛЯНДА (20 дек — 10 янв) =====
-if (SEASON.garlands) {
-    const g = document.createElement('div');
-    g.className = 'garland';
-    const COLORS = ['#ff4d4d', '#ffd700', '#53ff7f', '#4da6ff', '#d24dff'];
-    for (let i = 0; i < 42; i++) {
-        const b = document.createElement('i');
-        const c = COLORS[i % COLORS.length];
-        b.style.background = c;
-        b.style.boxShadow = '0 0 8px ' + c;
-        b.style.animationDelay = (i * 0.13).toFixed(2) + 's';
-        g.appendChild(b);
-    }
-    document.body.appendChild(g);
-}
 
 // ===== ФАКТЫ =====
 const factText = document.getElementById('fact-text');
@@ -211,5 +190,6 @@ showFact(factIdx);
      </script>
     <script src="cat-game.js"></script>
         <script src="quiz.js"></script>
+            <script src="garland.js"></script>
 </body>
 </html>

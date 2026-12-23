@@ -11,9 +11,9 @@
         <div class="logo">Fandom Games</div>
         <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
     </header>
-    <main>
+        <main>
 
-                <section class="game-block">
+        <section class="game-block">
             <div class="cat-layout">
                 <div class="score-panel">
                     <div class="score-item">
@@ -40,6 +40,7 @@
                 </div>
             </div>
         </section>
+
         <div class="float-bg" aria-hidden="true">
             <img src="gallifreyan(1).png" alt="" style="left:6%;  top:10%;  width:110px; animation-delay:-2s">
             <img src="gallifreyan(2).png" alt="" style="left:80%; top:7%;   width:150px; animation-delay:-5s">
@@ -58,83 +59,93 @@
             <a href="#">Полезные ссылки</a>
             <a href="index.html#about">О проекте</a>
         </nav>
-<!-- === ФАКТЫ + ВЕРТИКАЛЬНЫЕ ССЫЛКИ === -->
-         <div class="facts-row">
-    <div class="left-col">
-        <section class="facts-block">
-            <div class="fact-line">
-                    <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
-                    <div class="fact-mid">
-                        <p id="fact-text">Загружаем факт…</p>
-                        <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+
+                <!-- === ФАКТЫ + ВЕРТИКАЛЬНЫЕ ССЫЛКИ === -->
+        <div class="facts-row">
+            <div class="left-col">
+                <section class="facts-block">
+                    <div class="fact-line">
+                        <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
+                        <div class="fact-mid">
+                            <p id="fact-text">Загружаем факт…</p>
+                            <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+                        </div>
+                        <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
                     </div>
-                    <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
-                </div>
-            </section>
-            <!-- === КАТАЛОГ === -->
+                </section>
+
+                <!-- === КАТАЛОГ (ровно под фактами) === -->
+                <section>
+                    <h2 style="margin: 1.5rem 0 1rem; letter-spacing: 2px;">Все игры</h2>
+                    <div id="sort-row" class="sort-row">
+                        <button data-sort="pop" class="picked">По популярности</button>
+                        <button data-sort="new">По новизне</button>
+                        <button data-sort="abc">По алфавиту</button>
+                    </div>
+                    <div id="games-list" class="games-list"></div>
+                </section>
+            </div>
+            <aside class="side-games">
+                <h3>Другие игры</h3>
+                <a href="game.html">Квиз</a>
+                <a href="puzzle.html">Пазлы</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="games.html">Все игры →</a>
+            </aside>
+        </div>
+
+        <!-- === НАШИ ИГРЫ === -->
         <section>
             <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наши игры</h2>
             <div class="games-grid">
                 <article class="game-card">
                     <h3>Квиз</h3>
                     <p>сто вопросов по "Доктору Кто".</p>
-                    <a href="#" class="btn">Играть</a>
+                    <a href="game.html" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Пазлы</h3>
+                    <p>Собери свою картинку</p>
+                    <a href="pazzle.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
                     <h3>Скоро</h3>
                     <p>Скоро...</p>
-                    <a href="#" class="btn">Играть</a>
-                </article>
-                <article class="game-card">
-                    <h3>Скоро</h3>
-                    <p>Скоро...</p>
-                    <a href="#" class="btn">Играть</a>
+                    <span class="btn" style="opacity:.5; cursor:default;">Скоро…</span>
                 </article>
             </div>
         </section>
-            </div>
-        <aside class="side-games">
-        <h3>Другие игры</h3>
-    <a href="game.html">Квиз</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="games.html">Все игры →</a>
-        </aside>
-            
-        </div>
     </main>
-        <section>
-            <h2 style="margin-bottom: 1rem; letter-spacing: 2px;">Все игры</h2>
-            <div id="sort-row" class="sort-row">
-                <button data-sort="pop" class="picked">По популярности</button>
-                <button data-sort="new">По новизне</button>
-                <button data-sort="abc">По алфавиту</button>
-            </div>
-            <div id="games-list" class="games-list"></div>
-        </section>
     </main>
-
     <footer>
         Создано MocroMasterTime
     </footer>
 
-    <script>
-// @ts-nocheck
-        // === Сезон для котика (копия логики с главной) ===
-        const _m = new Date().getMonth() + 1;
-        const SEASON = {
-            snow: _m === 12 || _m === 1 || _m === 2,
-            halloween: _m === 10,
-            valentine: _m === 2
-        };
-    </script>
-        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="firebase.js"></script>
     <script src="records.js"></script>
     <script src="cat-game.js"></script>
+        <script src="facts.js"></script>
+            <script src="garland.js"></script>
+            <script>
+// @ts-nocheck
+        const factText = document.getElementById('fact-text');
+        const factSrc = document.getElementById('fact-src');
+        let factIdx = Math.floor(Math.random() * FACTS.length);
+        function showFact(i) {
+            factIdx = (i + FACTS.length) % FACTS.length;
+            factText.textContent = FACTS[factIdx];
+            const key = FACT_SRC[factIdx] || 'who';
+            factSrc.href = 'https://tardis.fandom.com/wiki/' + (SRC[key] || SRC.who);
+            factSrc.textContent = '— источник: TARDIS Wiki';
+        }
+        showFact(factIdx);
+        document.getElementById('fact-prev').addEventListener('click', function () { showFact(factIdx - 1); });
+        document.getElementById('fact-next-btn').addEventListener('click', function () { showFact(factIdx + 1); });
+    </script>
     <script>
 // @ts-nocheck
         // === Тема ===
@@ -157,28 +168,18 @@
             updateThemeIcon();
         });
 
-        // === Каталог игр ===
+        // === Каталог игр с ГЛОБАЛЬНЫМИ счётчиками запусков ===
         const GAMES = [
-            { id: 'quiz',   title: 'Квиз: насколько ты знаешь Doctor Who', desc: 'Вопросы о сериале: олдскул, ньюскул. 100 вопросов.', href: 'game.html', added: '2026-12-15', live: true },
-            { id: 'carting',  title: 'Скоро',       desc: 'Скоро...', href: null, added: '2026-12-12', live: false },
-            ///игры
+            { id: 'quiz', title: 'Квиз: насколько ты знаешь Doctor Who', desc: 'Вопросы о сериале: олдскул, ньюскул. 100 вопросов.', href: 'game.html', added: '2026-12-15', live: true },
+              { id: 'puzzle', title: 'Пазлы',    desc: 'Собери свою картинку.', href: 'puzzle.html', added: '2026-12-13', live: true },
+            { id: 'carting', title: 'Скоро', desc: 'Скоро...', href: null, added: '2026-12-12', live: false }
         ];
-        const PLAYS_KEY = 'gamePlays_v1';
         const listEl = document.getElementById('games-list');
         const sortEl = document.getElementById('sort-row');
         let sortMode = 'pop';
+        let plays = {};
 
-        function loadPlays() {
-            try { return JSON.parse(localStorage.getItem(PLAYS_KEY)) || {}; }
-            catch (e) { return {}; }
-        }
-        function addPlay(id) {
-            const p = loadPlays();
-            p[id] = (p[id] || 0) + 1;
-            try { localStorage.setItem(PLAYS_KEY, JSON.stringify(p)); } catch (e) { }
-        }
         function renderGames() {
-            const plays = loadPlays();
             const arr = GAMES.slice();
             if (sortMode === 'pop') arr.sort(function (a, b) { return (plays[b.id] || 0) - (plays[a.id] || 0); });
             else if (sortMode === 'new') arr.sort(function (a, b) { return b.added.localeCompare(a.added); });
@@ -213,6 +214,14 @@
                 listEl.appendChild(card);
             });
         }
+
+        function addPlay(id) {
+            if (!window.db) return;
+            db.ref('plays/' + id).transaction(function (v) { return (v || 0) + 1; });
+            plays[id] = (plays[id] || 0) + 1;
+            renderGames();
+        }
+
         if (sortEl) {
             sortEl.querySelectorAll('button').forEach(function (b) {
                 b.addEventListener('click', function () {
@@ -224,7 +233,15 @@
                 });
             });
         }
+
+        // сначала показываем без счётчиков, потом подтягиваем общие цифры
         renderGames();
+        if (window.db) {
+            db.ref('plays').once('value').then(function (snap) {
+                plays = snap.val() || {};
+                renderGames();
+            }).catch(function () { });
+        }
     </script>
 </body>
 </html>

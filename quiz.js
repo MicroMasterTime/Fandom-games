@@ -9,7 +9,7 @@
         { d: 1, img: 'q4.jpg', q: 'Ангелы двигаются, когда на них не смотрят. Что случится, если моргнуть?', a: ['Ангел приблизится', 'Ангел исчезнет', 'Ангел застынет навсегда', 'Ничего не случится'], c: 0 },
         { d: 1, img: 'q5.jpg', q: 'Чего звуковая отвёртка не умеет открывать?', a: ['Электронные замки', 'Металлические замки', 'Панели ТАРДИС', 'Деревянные двери'], c: 3 },
         { d: 1, img: 'q6.jpg', q: 'Кто играл Донну Ноубл?', a: ['Билли Пайпер', 'Кэтрин Тейт', 'Карен Гиллан', 'Дженна Коулман'], c: 1 },
-        { d: 1, img: 'q7.jpg', q: 'Как звали шотландскую спутницу Одиннадцатого Доктора?', a: ['Клара Осуин', 'Донна Ноубл', 'Эми Понд', 'Марта Джонс'], c: 2 },
+        { d: 1, img: 'q7.jpg', q: 'Как звали шотландскую спутницу Одиннадцатого Доктора?', a: ['Клара Освальд', 'Донна Ноубл', 'Эми Понд', 'Марта Джонс'], c: 2 },
         { d: 1, img: 'q8.jpg', q: 'Кого называли «Невозможной девушкой»?', a: ['Клару Освальд', 'Роуз Тайлер', 'Ривер Сонг', 'Сару Джейн'], c: 0 },
         { d: 1, img: 'q9.jpg', q: 'Кто  сыграл Десятого Доктора?', a: ['Кристофер Экклстон', 'Мэтт Смитт', 'Джон Барроуман', 'Дэвид Теннант'], c: 3 },
         { d: 1, img: 'q10.jpg', q: 'Как называется родная планета Повелителей Времени?', a: ['Скаро', 'Галлифрей', 'Мондас', 'Трензалор'], c: 1 },
@@ -156,7 +156,7 @@
         qEl.textContent = 'Квиз по «Доктору Кто»';
         sEl.textContent = 'Выбери эпоху и сложность — и вперёд!';
         aEl.innerHTML = '';
-
+        aEl.classList.remove('answers-grid');
         const row1 = document.createElement('div');
         row1.className = 'quiz-row';
         ERAS.forEach(function (pair) {
@@ -166,12 +166,17 @@
             btn.addEventListener('click', function () { sel.era = pair[0]; renderMenu(); });
             row1.appendChild(btn);
         });
-
+        // Подписи сложности: в режиме «вместе» вопросов вдвое больше
+                const BASE = { 1: 10, 2: 25, 3: 50 };
+        function diffLabel(pair) {
+            const name = pair[1].split('·')[0].trim();
+            return name + ' · ' + BASE[pair[0]] * (sel.era === 'both' ? 2 : 1);
+        }
         const row2 = document.createElement('div');
         row2.className = 'quiz-row';
         DIFFS.forEach(function (pair) {
             const btn = document.createElement('button');
-            btn.textContent = pair[1];
+                        btn.textContent = diffLabel(pair);
             if (sel.diff === pair[0]) btn.classList.add('picked');
             btn.addEventListener('click', function () { sel.diff = pair[0]; renderMenu(); });
             row2.appendChild(btn);
@@ -200,6 +205,7 @@
         qEl.textContent = 'Вопрос ' + (idx + 1) + ' из ' + quiz.length + ': ' + item.q;
         sEl.textContent = 'Правильных ответов: ' + score;
         aEl.innerHTML = '';
+                aEl.classList.add('answers-grid');
         item.a.forEach(function (text, n) {
             const b = document.createElement('button');
             b.textContent = text;

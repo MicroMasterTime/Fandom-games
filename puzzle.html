@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пазл по «Доктору Кто»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Fandom Games</div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
+    </header>
+    <main>
+
+        <section class="game-block">
+            <div class="cat-layout">
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">Ваш рекорд</span>
+                        <b id="bestScore">0</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Рекорд дня</span>
+                        <b id="dayBest">—</b>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Мировой рекорд</span>
+                        <b id="allBest">—</b>
+                    </div>
+                </div>
+                <div class="cat-main">
+                    <canvas id="catGame" width="480" height="180"></canvas>
+                    <div class="game-hint">Стрелки или A/D — идти, пробел — прыгать. Собирай золотые звёзды!</div>
+                    <div class="touch-controls">
+                        <button id="btn-left">◀</button>
+                        <button id="btn-jump">▲</button>
+                        <button id="btn-right">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="float-bg" aria-hidden="true">
+            <img src="gallifreyan(1).png" alt="" style="left:6%;  top:10%;  width:110px; animation-delay:-2s">
+            <img src="gallifreyan(2).png" alt="" style="left:80%; top:7%;   width:150px; animation-delay:-5s">
+            <img src="gallifreyan.png" alt="" style="left:14%; top:55%;  width:180px; animation-delay:-9s">
+        </div>
+
+        <nav class="site-nav">
+            <a href="index.html">Главная</a>
+            <a href="games.html">Игры</a>
+            <a href="articles.html">Статьи</a>
+            <a href="#">Полезные ссылки</a>
+            <a href="index.html#about">О проекте</a>
+        </nav>
+
+        <!-- === ФАКТЫ + СТАТЬИ + БОКОВЫЕ ССЫЛКИ === -->
+        <div class="facts-row">
+            <div class="left-col">
+                <section class="facts-block">
+                    <div class="fact-line">
+                        <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
+                        <div class="fact-mid">
+                            <p id="fact-text">Загружаем факт…</p>
+                            <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+                        </div>
+                        <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
+                    </div>
+                </section>
+
+                   
+            </div>
+            <aside class="side-games">
+                <h3>Другие игры</h3>
+                <a href="game.html">Квиз</a>
+                <a href="puzzle.html">Пазлы</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="games.html">Все игры →</a>
+            </aside>
+        </div>
+<section class="puzzle-block">
+        <h3 id="puzzle-title">Пазл по «Доктору Кто»</h3>
+        <p id="puzzle-status">Выбери картинку и сложность — и вперёд!</p>
+        <canvas id="puzzle-canvas"></canvas>
+        <div class="quiz-row" id="puzzle-actions" hidden>
+            <span id="puzzle-time">Время: 0 сек</span>
+            <button id="puzzle-hint">Подсказка 👁</button>
+            <button id="puzzle-exit">В меню</button>
+        </div>
+        <div id="puzzle-controls"></div>
+        <div id="puzzle-board" class="board-row"></div>
+    </section>
+    
+        <!-- === НАШИ ИГРЫ === -->
+        <section>
+            <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наша игра</h2>
+            <div class="games-grid">
+                <article class="game-card">
+                    <h3>Квиз</h3>
+                    <p>сто вопросов по "Доктору Кто".</p>
+                    <a href="game.html" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Пазлы</h3>
+                    <p>Собери свою картинку</p>
+                    <a href="pazzle.html" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Скоро</h3>
+                    <p>Скоро...</p>
+                    <span class="btn" style="opacity:.5; cursor:default;">Скоро…</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Создано MocroMasterTime
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="records.js"></script>
+    <script src="facts.js"></script>
+    <script>
+// @ts-nocheck
+        // === Тема ===
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeBtn = document.getElementById('themeToggle');
+            if (!themeBtn) return;
+            function updateThemeIcon() {
+                const dark = document.body.getAttribute('data-theme') !== 'light';
+                themeBtn.textContent = dark ? '☀️' : '🌙';
+            }
+            themeBtn.addEventListener('click', function () {
+                const light = document.body.getAttribute('data-theme') === 'light';
+                document.body.setAttribute('data-theme', light ? 'dark' : 'light');
+                localStorage.setItem('theme', light ? 'dark' : 'light');
+                updateThemeIcon();
+            });
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+            }
+            updateThemeIcon();
+        });
+
+        // === Факты (та же логика, что на главной) ===
+        const factText = document.getElementById('fact-text');
+        const factSrc = document.getElementById('fact-src');
+        let factIdx = Math.floor(Math.random() * FACTS.length);
+        document.getElementById('fact-prev').addEventListener('click', function () { showFact(factIdx - 1); });
+        document.getElementById('fact-next-btn').addEventListener('click', function () { showFact(factIdx + 1); });
+
+        // === Глобальные просмотры статей ===
+        document.querySelectorAll('.article-card[data-article]').forEach(function (card) {
+            const id = card.getAttribute('data-article');
+            const el = card.querySelector('.views-count');
+            if (!window.db || !el) return;
+            db.ref('views/' + id).once('value').then(function (snap) {
+                el.textContent = snap.val() || 0;
+            }).catch(function () { });
+        });
+    </script>
+    <script src="cat-game.js"></script>
+        <script src="garland.js"></script>
+    <script src="puzzle.js"></script>
+</body>
+</html>

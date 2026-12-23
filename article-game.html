@@ -18,9 +18,9 @@
         </nav>
 
         <article class="article-full">
-            <h1>Галлифрейские кружочки</h1>
+            <h1>Игры по Доктору Кто</h1>
             <span class="article-meta">12 мин чтения</span>
-
+                        <p class="article-meta">👁 Просмотры: <b id="articleViews">…</b></p>
             <p>Здесь начинается текст статьи. Абзацы разделяй тегом <code>&lt;p&gt;</code>, заголовки внутри статьи — тегом <code>&lt;h3&gt;</code>, а картинки вставляй так: <code>&lt;img src="kartinka.jpg" alt="описание"&gt;</code>.</p>
 
             <h3>Подзаголовок раздела</h3>
@@ -52,6 +52,27 @@
             }
             updateThemeIcon();
         });
+    </script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script>
+// @ts-nocheck
+        const ARTICLE_ID = 'article-game'; // поменяй для каждой статьи!
+        if (window.db) {
+            // Один просмотр на браузер за текущий визит — чтобы F5 не накручивал
+            let seen = [];
+            try { seen = JSON.parse(sessionStorage.getItem('seenArticles') || '[]'); } catch (e) { }
+            if (seen.indexOf(ARTICLE_ID) === -1) {
+                seen.push(ARTICLE_ID);
+                try { sessionStorage.setItem('seenArticles', JSON.stringify(seen)); } catch (e) { }
+                db.ref('views/' + ARTICLE_ID).transaction(function (v) { return (v || 0) + 1; });
+            }
+            db.ref('views/' + ARTICLE_ID).once('value').then(function (snap) {
+                const el = document.getElementById('articleViews');
+                if (el) el.textContent = snap.val() || 0;
+            }).catch(function () { });
+        }
     </script>
 </body>
 </html>

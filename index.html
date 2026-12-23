@@ -93,7 +93,7 @@
         <aside class="side-games">
         <h3>Другие игры</h3>
     <a href="game.html">Квиз</a>
-    <a href="#">Скоро</a>
+    <a href="puzzle.html">Пазлы</a>
     <a href="#">Скоро</a>
     <a href="#">Скоро</a>
     <a href="#">Скоро</a>
@@ -110,12 +110,12 @@
                 <article class="game-card">
                     <h3>Квиз</h3>
                     <p>сто вопросов по "Доктору Кто".</p>
-                    <a href="#" class="btn">Играть</a>
+                    <a href="game.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
-                    <h3>Скоро</h3>
-                    <p>Скоро...</p>
-                    <a href="#" class="btn">Играть</a>
+                    <h3>Пазлы</h3>
+                    <p>Собери свою картинку</p>
+                    <a href="pazzle.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
                     <h3>Скоро</h3>
@@ -180,21 +180,6 @@ const SEASON = FORCE_SEASON
         halloween: FORCE_SEASON === 'halloween', valentine: FORCE_SEASON === 'valentine'
     }
     : computeSeason();
-// ===== ГИРЛЯНДА (20 дек — 10 янв) =====
-if (SEASON.garlands) {
-    const g = document.createElement('div');
-    g.className = 'garland';
-    const COLORS = ['#ff4d4d', '#ffd700', '#53ff7f', '#4da6ff', '#d24dff'];
-    for (let i = 0; i < 42; i++) {
-        const b = document.createElement('i');
-        const c = COLORS[i % COLORS.length];
-        b.style.background = c;
-        b.style.boxShadow = '0 0 8px ' + c;
-        b.style.animationDelay = (i * 0.13).toFixed(2) + 's';
-        g.appendChild(b);
-    }
-    document.body.appendChild(g);
-}
 
 // ===== ФАКТЫ =====
 const factText = document.getElementById('fact-text');
@@ -213,5 +198,6 @@ showFact(factIdx);
     document.getElementById('fact-next-btn').addEventListener('click', () => showFact(factIdx + 1));
      </script>
     <script src="cat-game.js"></script>
+        <script src="garland.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
         <button id="themeToggle" class="theme-btn" aria-label="Переключить тему"><span id="themeIcon">🌙</span></button>
     </header>
     <main>
+
         <section class="game-block">
             <div class="cat-layout">
                 <div class="score-panel">
@@ -39,6 +40,7 @@
                 </div>
             </div>
         </section>
+
         <section class="hero">
             <h1>Статьи</h1>
             <p>Тайны вселенной, разборы серий и истории о лордах Времени.</p>
@@ -58,72 +60,78 @@
             <a href="index.html#about">О проекте</a>
         </nav>
 
-        
-    </main>
-<!-- === ФАКТЫ + ВЕРТИКАЛЬНЫЕ ССЫЛКИ === -->
-         <div class="facts-row">
-    <div class="left-col">
-        <section class="facts-block">
-            <div class="fact-line">
-                    <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
-                    <div class="fact-mid">
-                        <p id="fact-text">Загружаем факт…</p>
-                        <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+        <!-- === ФАКТЫ + СТАТЬИ + БОКОВЫЕ ССЫЛКИ === -->
+        <div class="facts-row">
+            <div class="left-col">
+                <section class="facts-block">
+                    <div class="fact-line">
+                        <button class="fact-arrow" id="fact-prev" title="Предыдущий факт">◀</button>
+                        <div class="fact-mid">
+                            <p id="fact-text">Загружаем факт…</p>
+                            <a id="fact-src" class="fact-src" href="#" target="_blank" rel="noopener"></a>
+                        </div>
+                        <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
                     </div>
-                    <button class="fact-arrow" id="fact-next-btn" title="Следующий факт">▶</button>
-                </div>
-            </section>
-            </div>
-            <section class="articles-list">
+                </section>
 
-            <div class="article-card article-soon">
-                <h3>Скоро</h3>
-                <p>Пока в работе — возвращайся позже!</p>
-                <span class="article-meta">Скоро…</span>
-            </div>
+                <!-- === СТАТЬИ (ровно под фактами) === -->
+                <section class="articles-list">
+                    <h2 style="margin: 1.5rem 0 1rem; letter-spacing: 2px;">Статьи</h2>
 
-        </section>
-        <aside class="side-games">
-        <h3>Другие игры</h3>
-    <a href="game.html">Квиз</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="#">Скоро</a>
-    <a href="games.html">Все игры →</a>
-        </aside>
-            
+                    <div class="article-card article-soon" data-article="soon-1">
+                        <h3>Скоро</h3>
+                        <p>Пока в работе — возвращайся позже!</p>
+                        <span class="article-meta">👁 <b class="views-count">0</b> · Скоро…</span>
+                    </div>
+
+                </section>
+            </div>
+            <aside class="side-games">
+                <h3>Другие игры</h3>
+                <a href="game.html">Квиз</a>
+                <a href="puzzle.html">Пазлы</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="#">Скоро</a>
+                <a href="games.html">Все игры →</a>
+            </aside>
         </div>
-        
 
-        <!-- === КАТАЛОГ === -->
+        <!-- === НАШИ ИГРЫ === -->
         <section>
-            <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наши игры</h2>
+            <h2 style="margin-bottom: 1.5rem; letter-spacing: 2px;">Наша игра</h2>
             <div class="games-grid">
                 <article class="game-card">
                     <h3>Квиз</h3>
                     <p>сто вопросов по "Доктору Кто".</p>
-                    <a href="#" class="btn">Играть</a>
+                    <a href="game.html" class="btn">Играть</a>
+                </article>
+                <article class="game-card">
+                    <h3>Пазлы</h3>
+                    <p>Собери свою картинку</p>
+                    <a href="pazzle.html" class="btn">Играть</a>
                 </article>
                 <article class="game-card">
                     <h3>Скоро</h3>
                     <p>Скоро...</p>
-                    <a href="#" class="btn">Играть</a>
-                </article>
-                <article class="game-card">
-                    <h3>Скоро</h3>
-                    <p>Скоро...</p>
-                    <a href="#" class="btn">Играть</a>
+                    <span class="btn" style="opacity:.5; cursor:default;">Скоро…</span>
                 </article>
             </div>
         </section>
     </main>
+
     <footer>
         Создано MocroMasterTime
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="records.js"></script>
+    <script src="facts.js"></script>
     <script>
 // @ts-nocheck
+        // === Тема ===
         document.addEventListener('DOMContentLoaded', function () {
             const themeBtn = document.getElementById('themeToggle');
             if (!themeBtn) return;
@@ -142,11 +150,33 @@
             }
             updateThemeIcon();
         });
+
+        // === Факты (та же логика, что на главной) ===
+        const factText = document.getElementById('fact-text');
+        const factSrc = document.getElementById('fact-src');
+        let factIdx = Math.floor(Math.random() * FACTS.length);
+        function showFact(i) {
+            factIdx = (i + FACTS.length) % FACTS.length;
+            factText.textContent = FACTS[factIdx];
+            const key = FACT_SRC[factIdx] || 'who';
+            factSrc.href = 'https://tardis.fandom.com/wiki/' + (SRC[key] || SRC.who);
+            factSrc.textContent = '— источник: TARDIS Wiki';
+        }
+        showFact(factIdx);
+        document.getElementById('fact-prev').addEventListener('click', function () { showFact(factIdx - 1); });
+        document.getElementById('fact-next-btn').addEventListener('click', function () { showFact(factIdx + 1); });
+
+        // === Глобальные просмотры статей ===
+        document.querySelectorAll('.article-card[data-article]').forEach(function (card) {
+            const id = card.getAttribute('data-article');
+            const el = card.querySelector('.views-count');
+            if (!window.db || !el) return;
+            db.ref('views/' + id).once('value').then(function (snap) {
+                el.textContent = snap.val() || 0;
+            }).catch(function () { });
+        });
     </script>
-        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="firebase.js"></script>
-    <script src="records.js"></script>
     <script src="cat-game.js"></script>
+        <script src="garland.js"></script>
 </body>
 </html>

@@ -420,6 +420,28 @@ if (typeof SEASON === 'undefined') {
                                 ctx.fillRect(10, 88, 4, 3);
                                 ctx.fillRect(34, 90, 4, 3);
                                 ctx.fillRect(22, 96, 4, 3);
+                                                            // ёлочные шарики — появляются зимой вместе со снегом
+                                 if (SEASON.snow) {
+                                const baubles = [
+                                    { x: 8,  y: 100, c: '#ff5a5a' },
+                                    { x: 18, y: 86,  c: '#2d81ff' },
+                                    { x: 30, y: 76,  c: '#ffd700' },
+                                    { x: 40, y: 92,  c: '#ff5a5a' },
+                                    { x: 44, y: 106, c: '#2d81ff' },
+                                    { x: 12, y: 112, c: '#ffd700' },
+                                    { x: 26, y: 98,  c: '#ff8ad8' }
+                                ];
+                                for (const b of baubles) {
+                                    ctx.fillStyle = b.c;
+                                    ctx.fillRect(b.x, b.y, 4, 4);
+                                    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                                    ctx.fillRect(b.x, b.y, 1, 1);   // блик
+                                    ctx.fillStyle = '#8a6d3b';
+                                    ctx.fillRect(b.x + 1, b.y - 1, 2, 1); // ниточка-петля
+                                }
+                            }
+
+                            
                             }
                             // трава у корней
                             ctx.fillStyle = '#2f6b34';
@@ -505,4 +527,35 @@ if (typeof SEASON === 'undefined') {
                     }
 
                     (function loop() { update(); draw(); requestAnimationFrame(loop); })();
+})();
+// ===== Солнце/луна: клик переключает тему =====
+(function () {
+    const cv = document.getElementById('catGame');
+    if (!cv) return;
+    const ORB = { x: 430, y: 34, r: 18 };   // центр и радиус попадания чуть больше нарисованного
+
+    function setTheme(t) {
+        document.body.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) { }
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = t === 'light' ? '🌙' : '☀️';
+    }
+
+    function overOrb(e) {
+        const rect = cv.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+        const my = (e.clientY - rect.top) * (cv.height / rect.height);
+        const dx = mx - ORB.x, dy = my - ORB.y;
+        return dx * dx + dy * dy <= ORB.r * ORB.r;
+    }
+
+    cv.addEventListener('pointermove', function (e) {
+        cv.style.cursor = overOrb(e) ? 'pointer' : '';
+    });
+
+    cv.addEventListener('click', function (e) {
+        if (overOrb(e)) {
+            setTheme(document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+        }
+    });
 })();
